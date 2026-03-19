@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staxflow — We automate the work. You run the business.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0A0D14;
+      --bg2:     #111520;
+      --accent:  #4F8EF7;
+      --accent2: #7C3AED;
+      --text:    #F0F4FF;
+      --muted:   #8892A4;
+      --border:  #1E2538;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      background: rgba(10,13,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: radial-gradient(ellipse at 50% 0%, rgba(79,142,247,0.12) 0%, transparent 70%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(79,142,247,0.1);
+      border: 1px solid rgba(79,142,247,0.3);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      max-width: 800px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* ── SECTION ── */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      counter-reset: steps;
+    }
+
+    .step {
+      position: relative;
+      padding-left: 0;
+    }
+
+    .step-number {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pricing-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(124,58,237,0.08));
+    }
+
+    .pricing-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 0.25rem;
+    }
+
+    .price span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price-note {
+      color: var(--muted);
+      font-size: 0.825rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .features-list li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .features-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      display: block;
+      text-align: center;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: rgba(79,142,247,0.1); }
+
+    .btn-filled {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      padding: 0.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .btn-filled:hover { opacity: 0.9; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(79,142,247,0.1), rgba(124,58,237,0.1));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 4rem 2rem;
+      text-align: center;
+      margin: 0 auto;
+      max-width: 1100px;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.825rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .hero { padding: 5rem 1.25rem 3rem; }
+      section { padding: 3.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Staxflow</div>
+    <a href="mailto:staxflowsystems@gmail.com" class="nav-cta">Get in Touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">Local Business Automation</div>
+    <h1>We automate the work.<br /><span>You run the business.</span></h1>
+    <p>Staxflow builds custom systems for local businesses — member management, automated alerts, booking, and dashboards. Built for you, not for everyone.</p>
+    <div class="hero-cta">
+      <a href="mailto:staxflowsystems@gmail.com" class="btn-primary">Work With Us</a>
+      <a href="#services" class="btn-secondary">See What We Build</a>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-label">What We Build</p>
+    <h2 class="section-title">Custom systems.<br />Real results.</h2>
+    <p class="section-sub">No generic software. Every system is built specifically for your business and the way you work.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">👥</div>
+        <h3>Member Management</h3>
+        <p>Track your members, memberships, payments, and check-ins in one place. Know exactly who's active and who's about to lapse.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📲</div>
+        <h3>Automated SMS Alerts</h3>
+        <p>Members get automatic reminders for expiring memberships, class times, and promos — without you lifting a finger.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📅</div>
+        <h3>Booking & Scheduling</h3>
+        <p>Let clients book sessions online. Automated confirmations and reminders reduce no-shows and save you time on the phone.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Business Dashboard</h3>
+        <p>See your revenue, active members, and weekly stats at a glance. Know what's working without digging through spreadsheets.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>AI Content & Promos</h3>
+        <p>Auto-generate social media captions, promo messages, and marketing copy in your brand voice — ready to post in seconds.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Custom Automation</h3>
+        <p>Got a repetitive task eating your time? We'll automate it. From follow-up messages to weekly reports — we build what you need.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <p class="section-label">The Process</p>
+    <h2 class="section-title">Simple from start<br />to finish.</h2>
+    <p class="section-sub">We keep it straightforward. No jargon, no long timelines. Just a system that works.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>We Talk</h3>
+        <p>Tell us how your business runs and what's taking up too much of your time. We'll identify exactly what to automate.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>We Build</h3>
+        <p>We build a custom system tailored to your business. You see progress every step of the way — no surprises.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>We Launch</h3>
+        <p>We set it up, walk you through it, and make sure everything runs smoothly before we hand it over.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>We Support</h3>
+        <p>We stay on monthly to keep everything running, make updates, and add features as your business grows.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <p class="section-label">Pricing</p>
+    <h2 class="section-title">Priced around what it<br />saves you.</h2>
+    <p class="section-sub">We look at what you currently spend on tools, subscriptions, and labor. Then we build something that replaces all of it. You own it outright. No subscriptions, no monthly fees.</p>
+    <div class="pricing-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 720px; margin: 0 auto;">
+      <div class="pricing-card featured">
+        <h3>Custom Build</h3>
+        <div class="price">Let's <span>talk</span></div>
+        <div class="price-note">Scoped to your business. One-time investment.</div>
+        <ul class="features-list">
+          <li>Built around your exact workflow</li>
+          <li>Dashboard, automations & AI tools</li>
+          <li>You own it — no lock-in</li>
+          <li>Deployed and ready to use</li>
+        </ul>
+        <a href="mailto:staxflowsystems@gmail.com" class="btn-filled">Let's Talk</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Annual Hosting</h3>
+        <div class="price">$299 <span>/ year</span></div>
+        <div class="price-note">We keep it live on our servers. Renewed once a year.</div>
+        <ul class="features-list">
+          <li>24/7 uptime on our infrastructure</li>
+          <li>Backups & server maintenance</li>
+          <li>Same as renewing a domain</li>
+          <li>Cancel anytime — you keep your system</li>
+        </ul>
+        <a href="mailto:staxflowsystems@gmail.com" class="btn-outline">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-banner">
+      <h2>Ready to stop doing<br />the work twice?</h2>
+      <p>Let's talk about your business and what we can automate for you.</p>
+      <a href="mailto:staxflowsystems@gmail.com" class="btn-primary" style="display:inline-block;">Send Us a Message</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Staxflow. All rights reserved. · <a href="mailto:staxflowsystems@gmail.com" style="color: var(--accent); text-decoration: none;">staxflowsystems@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>
