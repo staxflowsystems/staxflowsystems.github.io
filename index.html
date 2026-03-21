@@ -3,28 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staxflow — We automate the work. You run the business.</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Staxflow — One System. Every Moving Piece. Zero Chaos.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:      #0A0D14;
-      --bg2:     #111520;
+      --bg:      #06080F;
+      --bg2:     #0C1017;
+      --bg3:     #111622;
       --accent:  #4F8EF7;
       --accent2: #7C3AED;
       --text:    #F0F4FF;
-      --muted:   #8892A4;
-      --border:  #1E2538;
+      --muted:   #6B7A94;
+      --border:  #1A2035;
+      --glow:    rgba(79,142,247,0.15);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     /* ── NAV ── */
@@ -35,79 +38,131 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.2rem 2rem;
-      background: rgba(10,13,20,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 3rem;
+      background: rgba(6,8,15,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(26,32,53,0.5);
     }
 
     .logo {
-      font-size: 1.3rem;
-      font-weight: 800;
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: -0.5px;
     }
 
-    .nav-cta {
-      background: var(--accent);
-      color: #fff;
-      padding: 0.5rem 1.2rem;
-      border-radius: 6px;
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
       text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
       transition: opacity 0.2s;
     }
-    .nav-cta:hover { opacity: 0.85; }
+    .nav-cta:hover { opacity: 0.85; color: #fff !important; }
 
     /* ── HERO ── */
     .hero {
+      position: relative;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 6rem 2rem 4rem;
-      background: radial-gradient(ellipse at 50% 0%, rgba(79,142,247,0.12) 0%, transparent 70%);
+      padding: 8rem 2rem 6rem;
+      overflow: hidden;
+    }
+
+    /* Animated grid background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(60px, 60px); }
+    }
+
+    /* Radial glow */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(79,142,247,0.08) 0%, rgba(124,58,237,0.04) 40%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(79,142,247,0.1);
-      border: 1px solid rgba(79,142,247,0.3);
+      background: rgba(79,142,247,0.06);
+      border: 1px solid rgba(79,142,247,0.2);
       color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 1px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      padding: 0.35rem 1rem;
+      padding: 0.45rem 1.4rem;
       border-radius: 100px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 6vw, 4rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -1.5px;
-      max-width: 800px;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2.5px;
+      max-width: 900px;
       margin-bottom: 1.5rem;
     }
 
-    .hero h1 span {
+    .hero h1 .gradient {
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
+    .hero-sub {
       font-size: 1.15rem;
       color: var(--muted);
       max-width: 520px;
-      margin-bottom: 2.5rem;
+      margin: 0 auto 3rem;
+      font-weight: 400;
+      line-height: 1.7;
     }
 
     .hero-cta {
@@ -120,279 +175,1035 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       color: #fff;
-      padding: 0.9rem 2rem;
+      padding: 0.95rem 2.2rem;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.95rem;
       transition: opacity 0.2s, transform 0.2s;
     }
     .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
 
-    .btn-secondary {
+    .btn-ghost {
       background: transparent;
       color: var(--text);
-      padding: 0.9rem 2rem;
+      padding: 0.95rem 2.2rem;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.95rem;
       border: 1px solid var(--border);
-      transition: border-color 0.2s;
+      transition: border-color 0.3s;
     }
-    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-ghost:hover { border-color: var(--accent); }
 
-    /* ── SECTION ── */
-    section {
-      padding: 5rem 2rem;
+    /* ── GALLERY ── */
+    .gallery {
+      padding: 6rem 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .gallery-header .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .gallery-header h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 1rem;
+    }
+
+    .gallery-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Exhibit */
+    .exhibit {
+      margin-bottom: 8rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .exhibit.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .exhibit-info {
+      margin-bottom: 2rem;
+    }
+
+    .exhibit-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .exhibit-info h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .exhibit-info p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .exhibit-frames {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    /* Browser frame */
+    .browser-frame {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .browser-frame:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px var(--glow);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.7rem 1rem;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .browser-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .browser-dot.red { background: #FF5F57; }
+    .browser-dot.yellow { background: #FEBC2E; }
+    .browser-dot.green { background: #28C840; }
+
+    .browser-url {
+      margin-left: 8px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+      padding: 0.25rem 0.8rem;
+      border-radius: 4px;
+      flex: 1;
+    }
+
+    .frame-label {
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-left: auto;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .frame-label.label-site {
+      background: rgba(79,142,247,0.12);
+      color: #4F8EF7;
+    }
+
+    .frame-label.label-dash {
+      background: rgba(124,58,237,0.12);
+      color: #A78BFA;
+    }
+
+    .browser-content {
+      padding: 1.5rem;
+      min-height: 340px;
+    }
+
+    /* ── MOCK WEBSITE STYLES ── */
+
+    /* Iron Forge Fitness — Website */
+    .mock-ifg-site {
+      --ifg: #39FF14;
+      --ifg-dim: rgba(57,255,20,0.1);
+    }
+
+    .mock-ifg-site .mock-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .mock-ifg-site .mock-logo {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ifg);
+    }
+
+    .mock-ifg-site .mock-nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .mock-ifg-site .mock-nav-links span {
+      font-size: 0.55rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .mock-ifg-site .mock-btn {
+      background: var(--ifg);
+      color: #000;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.55rem;
+      font-weight: 700;
+    }
+
+    .mock-ifg-site .mock-hero-text h4 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .mock-ifg-site .mock-hero-text h4 em {
+      font-style: normal;
+      color: var(--ifg);
+    }
+
+    .mock-ifg-site .mock-hero-text p {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      max-width: 280px;
+    }
+
+    .mock-ifg-site .mock-hero-cta {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .mock-ifg-site .mock-hero-cta .btn-mock-primary {
+      background: var(--ifg);
+      color: #000;
+      padding: 0.35rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.6rem;
+      font-weight: 700;
+    }
+
+    .mock-ifg-site .mock-hero-cta .btn-mock-ghost {
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      padding: 0.35rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.6rem;
+      font-weight: 600;
+    }
+
+    .mock-ifg-site .mock-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .mock-ifg-site .mock-stat {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 6px;
+      padding: 0.6rem;
+      text-align: center;
+    }
+
+    .mock-ifg-site .mock-stat .num {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ifg);
+    }
+
+    .mock-ifg-site .mock-stat .label {
+      font-size: 0.5rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Iron Forge Fitness — Dashboard */
+    .mock-ifg-dash .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .mock-ifg-dash .dash-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .mock-ifg-dash .dash-title small {
+      display: block;
+      font-size: 0.55rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .mock-ifg-dash .dash-btn {
+      background: #39FF14;
+      color: #000;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.55rem;
+      font-weight: 700;
+    }
+
+    .mock-ifg-dash .dash-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mock-ifg-dash .kpi {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 0.5rem;
+    }
+
+    .mock-ifg-dash .kpi .kpi-label {
+      font-size: 0.45rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.15rem;
+    }
+
+    .mock-ifg-dash .kpi .kpi-val {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .mock-ifg-dash .kpi .kpi-val.green { color: #39FF14; }
+
+    .mock-ifg-dash .dash-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .mock-ifg-dash .dash-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 0.7rem;
+    }
+
+    .mock-ifg-dash .dash-card-title {
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
+      color: var(--muted);
+    }
+
+    .mock-ifg-dash .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .mock-ifg-dash .schedule-item:last-child { border: none; }
+
+    .mock-ifg-dash .schedule-name {
+      font-size: 0.6rem;
+      font-weight: 600;
+    }
+
+    .mock-ifg-dash .schedule-time {
+      font-size: 0.5rem;
+      color: var(--muted);
+    }
+
+    .mock-ifg-dash .schedule-badge {
+      font-size: 0.45rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .mock-ifg-dash .badge-active { background: rgba(57,255,20,0.15); color: #39FF14; }
+    .mock-ifg-dash .badge-upcoming { background: rgba(79,142,247,0.15); color: #4F8EF7; }
+
+    .mock-ifg-dash .member-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .mock-ifg-dash .member-row:last-child { border: none; }
+
+    .mock-ifg-dash .member-name {
+      font-size: 0.6rem;
+      font-weight: 600;
+    }
+
+    .mock-ifg-dash .member-plan {
+      font-size: 0.5rem;
+      color: var(--muted);
+    }
+
+    .mock-ifg-dash .member-status {
+      font-size: 0.45rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-weight: 700;
+      background: rgba(57,255,20,0.15);
+      color: #39FF14;
+    }
+
+    .mock-ifg-dash .revenue-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 50px;
+      margin-top: 0.5rem;
+    }
+
+    .mock-ifg-dash .rev-bar {
+      flex: 1;
+      background: rgba(57,255,20,0.2);
+      border-radius: 2px 2px 0 0;
+      position: relative;
+    }
+
+    .mock-ifg-dash .rev-bar .rev-label {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.4rem;
+      color: var(--muted);
+    }
+
+    /* ── APEX AUTO DETAILING ── */
+    .mock-apex-site { --apex: #FF8C00; --apex-dim: rgba(255,140,0,0.1); }
+
+    .mock-apex-site .mock-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .mock-apex-site .mock-logo { font-size: 0.85rem; font-weight: 800; color: var(--apex); }
+    .mock-apex-site .mock-nav-links { display: flex; gap: 1rem; }
+    .mock-apex-site .mock-nav-links span { font-size: 0.55rem; color: var(--muted); font-weight: 500; }
+    .mock-apex-site .mock-btn { background: var(--apex); color: #000; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.55rem; font-weight: 700; }
+
+    .mock-apex-site .mock-hero-text h4 { font-size: 1.4rem; font-weight: 900; line-height: 1.1; margin-bottom: 0.5rem; }
+    .mock-apex-site .mock-hero-text h4 em { font-style: normal; color: var(--apex); }
+    .mock-apex-site .mock-hero-text p { font-size: 0.65rem; color: var(--muted); margin-bottom: 1rem; max-width: 280px; }
+
+    .mock-apex-site .mock-packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .mock-apex-site .pkg {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 0.6rem;
+      text-align: center;
+    }
+
+    .mock-apex-site .pkg.featured { border-color: var(--apex); }
+    .mock-apex-site .pkg h5 { font-size: 0.6rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .mock-apex-site .pkg .pkg-price { font-size: 0.9rem; font-weight: 800; color: var(--apex); }
+    .mock-apex-site .pkg .pkg-desc { font-size: 0.45rem; color: var(--muted); }
+
+    /* Apex Dashboard */
+    .mock-apex-dash .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .mock-apex-dash .dash-title { font-size: 0.8rem; font-weight: 700; }
+    .mock-apex-dash .dash-title small { display: block; font-size: 0.55rem; color: var(--muted); font-weight: 400; }
+    .mock-apex-dash .dash-btn { background: #FF8C00; color: #000; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.55rem; font-weight: 700; }
+
+    .mock-apex-dash .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1.25rem; }
+    .mock-apex-dash .kpi { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.5rem; }
+    .mock-apex-dash .kpi .kpi-label { font-size: 0.45rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.15rem; }
+    .mock-apex-dash .kpi .kpi-val { font-size: 1rem; font-weight: 800; }
+    .mock-apex-dash .kpi .kpi-val.orange { color: #FF8C00; }
+
+    .mock-apex-dash .dash-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75rem; }
+    .mock-apex-dash .dash-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.7rem; }
+    .mock-apex-dash .dash-card-title { font-size: 0.55rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.6rem; color: var(--muted); }
+
+    .mock-apex-dash .booking-item { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .mock-apex-dash .booking-item:last-child { border: none; }
+    .mock-apex-dash .booking-name { font-size: 0.6rem; font-weight: 600; }
+    .mock-apex-dash .booking-time { font-size: 0.5rem; color: var(--muted); }
+    .mock-apex-dash .booking-badge { font-size: 0.45rem; padding: 0.15rem 0.4rem; border-radius: 3px; font-weight: 700; }
+    .mock-apex-dash .badge-confirmed { background: rgba(255,140,0,0.15); color: #FF8C00; }
+    .mock-apex-dash .badge-inprogress { background: rgba(57,255,20,0.15); color: #39FF14; }
+
+    .mock-apex-dash .team-member { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .mock-apex-dash .team-member:last-child { border: none; }
+    .mock-apex-dash .team-name { font-size: 0.6rem; font-weight: 600; }
+    .mock-apex-dash .team-status { font-size: 0.45rem; padding: 0.15rem 0.4rem; border-radius: 3px; font-weight: 700; }
+    .mock-apex-dash .status-busy { background: rgba(255,140,0,0.15); color: #FF8C00; }
+    .mock-apex-dash .status-free { background: rgba(57,255,20,0.15); color: #39FF14; }
+
+    /* ── PRESTIGE PROPERTY MGMT ── */
+    .mock-prestige-site { --pres: #00CED1; }
+    .mock-prestige-site .mock-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .mock-prestige-site .mock-logo { font-size: 0.85rem; font-weight: 800; color: var(--pres); }
+    .mock-prestige-site .mock-nav-links { display: flex; gap: 1rem; }
+    .mock-prestige-site .mock-nav-links span { font-size: 0.55rem; color: var(--muted); font-weight: 500; }
+    .mock-prestige-site .mock-btn { background: var(--pres); color: #000; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.55rem; font-weight: 700; }
+    .mock-prestige-site .mock-hero-text h4 { font-size: 1.4rem; font-weight: 900; line-height: 1.1; margin-bottom: 0.5rem; }
+    .mock-prestige-site .mock-hero-text h4 em { font-style: normal; color: var(--pres); }
+    .mock-prestige-site .mock-hero-text p { font-size: 0.65rem; color: var(--muted); margin-bottom: 1rem; max-width: 280px; }
+
+    .mock-prestige-site .mock-units {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .mock-prestige-site .unit-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 0.5rem;
+    }
+    .mock-prestige-site .unit-card h5 { font-size: 0.6rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .mock-prestige-site .unit-card .unit-info { font-size: 0.45rem; color: var(--muted); }
+    .mock-prestige-site .unit-status { font-size: 0.45rem; padding: 0.15rem 0.4rem; border-radius: 3px; font-weight: 700; display: inline-block; margin-top: 0.2rem; }
+    .mock-prestige-site .occupied { background: rgba(0,206,209,0.15); color: #00CED1; }
+    .mock-prestige-site .vacant { background: rgba(255,95,87,0.15); color: #FF5F57; }
+
+    /* Prestige Dashboard */
+    .mock-prestige-dash .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .mock-prestige-dash .dash-title { font-size: 0.8rem; font-weight: 700; }
+    .mock-prestige-dash .dash-title small { display: block; font-size: 0.55rem; color: var(--muted); font-weight: 400; }
+    .mock-prestige-dash .dash-btn { background: #00CED1; color: #000; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.55rem; font-weight: 700; }
+    .mock-prestige-dash .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1.25rem; }
+    .mock-prestige-dash .kpi { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.5rem; }
+    .mock-prestige-dash .kpi .kpi-label { font-size: 0.45rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.15rem; }
+    .mock-prestige-dash .kpi .kpi-val { font-size: 1rem; font-weight: 800; }
+    .mock-prestige-dash .kpi .kpi-val.teal { color: #00CED1; }
+    .mock-prestige-dash .dash-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75rem; }
+    .mock-prestige-dash .dash-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.7rem; }
+    .mock-prestige-dash .dash-card-title { font-size: 0.55rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.6rem; color: var(--muted); }
+
+    .mock-prestige-dash .maint-item { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .mock-prestige-dash .maint-item:last-child { border: none; }
+    .mock-prestige-dash .maint-name { font-size: 0.6rem; font-weight: 600; }
+    .mock-prestige-dash .maint-desc { font-size: 0.45rem; color: var(--muted); }
+    .mock-prestige-dash .maint-badge { font-size: 0.45rem; padding: 0.15rem 0.4rem; border-radius: 3px; font-weight: 700; }
+    .mock-prestige-dash .badge-urgent { background: rgba(255,95,87,0.15); color: #FF5F57; }
+    .mock-prestige-dash .badge-pending { background: rgba(255,140,0,0.15); color: #FF8C00; }
+    .mock-prestige-dash .rent-row { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 0.6rem; }
+    .mock-prestige-dash .rent-row:last-child { border: none; }
+    .mock-prestige-dash .rent-paid { color: #39FF14; font-weight: 700; font-size: 0.55rem; }
+    .mock-prestige-dash .rent-late { color: #FF5F57; font-weight: 700; font-size: 0.55rem; }
+
+    /* ── IRON OAK LANDSCAPING ── */
+    .mock-oak-site { --oak: #6DBE45; }
+    .mock-oak-site .mock-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .mock-oak-site .mock-logo { font-size: 0.85rem; font-weight: 800; color: var(--oak); }
+    .mock-oak-site .mock-nav-links { display: flex; gap: 1rem; }
+    .mock-oak-site .mock-nav-links span { font-size: 0.55rem; color: var(--muted); font-weight: 500; }
+    .mock-oak-site .mock-btn { background: var(--oak); color: #000; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.55rem; font-weight: 700; }
+    .mock-oak-site .mock-hero-text h4 { font-size: 1.4rem; font-weight: 900; line-height: 1.1; margin-bottom: 0.5rem; }
+    .mock-oak-site .mock-hero-text h4 em { font-style: normal; color: var(--oak); }
+    .mock-oak-site .mock-hero-text p { font-size: 0.65rem; color: var(--muted); margin-bottom: 1rem; max-width: 280px; }
+
+    .mock-oak-site .mock-services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .mock-oak-site .svc { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.6rem; text-align: center; }
+    .mock-oak-site .svc h5 { font-size: 0.6rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .mock-oak-site .svc p { font-size: 0.45rem; color: var(--muted); }
+
+    /* Iron Oak Dashboard */
+    .mock-oak-dash .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .mock-oak-dash .dash-title { font-size: 0.8rem; font-weight: 700; }
+    .mock-oak-dash .dash-title small { display: block; font-size: 0.55rem; color: var(--muted); font-weight: 400; }
+    .mock-oak-dash .dash-btn { background: #6DBE45; color: #000; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.55rem; font-weight: 700; }
+    .mock-oak-dash .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1.25rem; }
+    .mock-oak-dash .kpi { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.5rem; }
+    .mock-oak-dash .kpi .kpi-label { font-size: 0.45rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.15rem; }
+    .mock-oak-dash .kpi .kpi-val { font-size: 1rem; font-weight: 800; }
+    .mock-oak-dash .kpi .kpi-val.earth { color: #6DBE45; }
+    .mock-oak-dash .dash-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75rem; }
+    .mock-oak-dash .dash-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.7rem; }
+    .mock-oak-dash .dash-card-title { font-size: 0.55rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.6rem; color: var(--muted); }
+
+    .mock-oak-dash .job-item { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .mock-oak-dash .job-item:last-child { border: none; }
+    .mock-oak-dash .job-name { font-size: 0.6rem; font-weight: 600; }
+    .mock-oak-dash .job-addr { font-size: 0.45rem; color: var(--muted); }
+    .mock-oak-dash .job-badge { font-size: 0.45rem; padding: 0.15rem 0.4rem; border-radius: 3px; font-weight: 700; }
+    .mock-oak-dash .badge-active { background: rgba(109,190,69,0.15); color: #6DBE45; }
+    .mock-oak-dash .badge-scheduled { background: rgba(79,142,247,0.15); color: #4F8EF7; }
+    .mock-oak-dash .crew-row { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 0.6rem; }
+    .mock-oak-dash .crew-row:last-child { border: none; }
+    .mock-oak-dash .crew-status { font-size: 0.45rem; padding: 0.15rem 0.4rem; border-radius: 3px; font-weight: 700; background: rgba(109,190,69,0.15); color: #6DBE45; }
+
+    /* ── VOLT ELECTRIC CO ── */
+    .mock-volt-site { --volt: #00BFFF; }
+    .mock-volt-site .mock-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .mock-volt-site .mock-logo { font-size: 0.85rem; font-weight: 800; color: var(--volt); }
+    .mock-volt-site .mock-nav-links { display: flex; gap: 1rem; }
+    .mock-volt-site .mock-nav-links span { font-size: 0.55rem; color: var(--muted); font-weight: 500; }
+    .mock-volt-site .mock-btn { background: var(--volt); color: #000; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.55rem; font-weight: 700; }
+    .mock-volt-site .mock-hero-text h4 { font-size: 1.4rem; font-weight: 900; line-height: 1.1; margin-bottom: 0.5rem; }
+    .mock-volt-site .mock-hero-text h4 em { font-style: normal; color: var(--volt); }
+    .mock-volt-site .mock-hero-text p { font-size: 0.65rem; color: var(--muted); margin-bottom: 1rem; max-width: 280px; }
+
+    .mock-volt-site .mock-tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .mock-volt-site .tier { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.6rem; text-align: center; }
+    .mock-volt-site .tier.featured { border-color: var(--volt); }
+    .mock-volt-site .tier h5 { font-size: 0.6rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .mock-volt-site .tier .tier-desc { font-size: 0.45rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .mock-volt-site .tier .tier-btn { background: var(--volt); color: #000; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.45rem; font-weight: 700; display: inline-block; }
+
+    /* Volt Dashboard */
+    .mock-volt-dash .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .mock-volt-dash .dash-title { font-size: 0.8rem; font-weight: 700; }
+    .mock-volt-dash .dash-title small { display: block; font-size: 0.55rem; color: var(--muted); font-weight: 400; }
+    .mock-volt-dash .dash-btn { background: #00BFFF; color: #000; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.55rem; font-weight: 700; }
+    .mock-volt-dash .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1.25rem; }
+    .mock-volt-dash .kpi { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.5rem; }
+    .mock-volt-dash .kpi .kpi-label { font-size: 0.45rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.15rem; }
+    .mock-volt-dash .kpi .kpi-val { font-size: 1rem; font-weight: 800; }
+    .mock-volt-dash .kpi .kpi-val.blue { color: #00BFFF; }
+    .mock-volt-dash .dash-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75rem; }
+    .mock-volt-dash .dash-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 0.7rem; }
+    .mock-volt-dash .dash-card-title { font-size: 0.55rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.6rem; color: var(--muted); }
+    .mock-volt-dash .dispatch-item { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .mock-volt-dash .dispatch-item:last-child { border: none; }
+    .mock-volt-dash .dispatch-name { font-size: 0.6rem; font-weight: 600; }
+    .mock-volt-dash .dispatch-addr { font-size: 0.45rem; color: var(--muted); }
+    .mock-volt-dash .dispatch-badge { font-size: 0.45rem; padding: 0.15rem 0.4rem; border-radius: 3px; font-weight: 700; }
+    .mock-volt-dash .badge-enroute { background: rgba(0,191,255,0.15); color: #00BFFF; }
+    .mock-volt-dash .badge-onsite { background: rgba(57,255,20,0.15); color: #39FF14; }
+    .mock-volt-dash .tech-row { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 0.6rem; }
+    .mock-volt-dash .tech-row:last-child { border: none; }
+    .mock-volt-dash .tech-status { font-size: 0.45rem; padding: 0.15rem 0.4rem; border-radius: 3px; font-weight: 700; }
+    .mock-volt-dash .tech-active { background: rgba(0,191,255,0.15); color: #00BFFF; }
+    .mock-volt-dash .tech-avail { background: rgba(57,255,20,0.15); color: #39FF14; }
+
+    /* ── WHAT'S INCLUDED ── */
+    .included {
+      padding: 6rem 2rem;
       max-width: 1100px;
       margin: 0 auto;
     }
 
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
+    .included-header {
+      text-align: center;
+      margin-bottom: 4rem;
     }
 
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 800;
-      letter-spacing: -1px;
+    .included-header .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
       margin-bottom: 1rem;
     }
 
-    .section-sub {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 560px;
-      margin-bottom: 3rem;
+    .included-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 1rem;
     }
 
-    /* ── SERVICES ── */
-    .services-grid {
+    .included-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .included-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1.5rem;
     }
 
-    .service-card {
+    .included-card {
       background: var(--bg2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 2rem;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.3s, transform 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s;
     }
-    .service-card:hover { border-color: var(--accent); transform: translateY(-3px); }
 
-    .service-icon {
-      font-size: 2rem;
+    .included-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .included-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .included-icon {
+      font-size: 1.8rem;
       margin-bottom: 1rem;
     }
 
-    .service-card h3 {
-      font-size: 1.1rem;
+    .included-card h3 {
+      font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 0.5rem;
     }
 
-    .service-card p {
+    .included-card p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       line-height: 1.6;
     }
 
-    /* ── HOW IT WORKS ── */
-    .steps {
+    /* ── PROCESS ── */
+    .process {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .process-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .process-header .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .process-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 1rem;
+    }
+
+    .process-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .process-steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 2rem;
-      counter-reset: steps;
     }
 
-    .step {
-      position: relative;
-      padding-left: 0;
+    .process-step {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .step-number {
-      width: 2.5rem;
-      height: 2.5rem;
+    .process-step.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-num {
+      width: 2.8rem;
+      height: 2.8rem;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
-    .step h3 {
+      font-weight: 900;
       font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
+      margin-bottom: 1.2rem;
     }
 
-    .step p {
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    /* ── PRICING ── */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .pricing-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-    }
-
-    .pricing-card.featured {
-      border-color: var(--accent);
-      background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(124,58,237,0.08));
-    }
-
-    .pricing-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 0.2rem 0.7rem;
-      border-radius: 100px;
-      margin-bottom: 1rem;
-    }
-
-    .pricing-card h3 {
-      font-size: 1.2rem;
+    .process-step h3 {
+      font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 0.5rem;
     }
 
-    .price {
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: 0.25rem;
-    }
-
-    .price span {
-      font-size: 1rem;
-      font-weight: 500;
+    .process-step p {
       color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.7;
     }
 
-    .price-note {
-      color: var(--muted);
-      font-size: 0.825rem;
-      margin-bottom: 1.5rem;
+    /* ── FOUNDERS ── */
+    .founders {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
     }
 
-    .features-list {
-      list-style: none;
-      margin-bottom: 2rem;
-    }
-
-    .features-list li {
-      font-size: 0.9rem;
-      color: var(--muted);
-      padding: 0.4rem 0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .features-list li::before {
-      content: "✓";
-      color: var(--accent);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .btn-outline {
-      display: block;
+    .founders-header {
       text-align: center;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      padding: 0.75rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: background 0.2s;
+      margin-bottom: 4rem;
     }
-    .btn-outline:hover { background: rgba(79,142,247,0.1); }
 
-    .btn-filled {
-      display: block;
-      text-align: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff;
-      padding: 0.75rem;
-      border-radius: 8px;
-      text-decoration: none;
+    .founders-header .section-label {
+      font-size: 0.65rem;
       font-weight: 700;
-      font-size: 0.9rem;
-      transition: opacity 0.2s;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1rem;
     }
-    .btn-filled:hover { opacity: 0.9; }
 
-    /* ── CTA BANNER ── */
+    .founders-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 1rem;
+    }
+
+    .founders-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .founders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .founder-card {
+      background: linear-gradient(135deg, rgba(124,58,237,0.06), rgba(79,142,247,0.04));
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 12px;
+      padding: 2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s;
+    }
+
+    .founder-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .founder-card:hover {
+      border-color: var(--accent2);
+    }
+
+    .founder-card .card-num {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+    }
+
+    .founder-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .founder-card p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    .founders-quote {
+      text-align: center;
+      padding: 2.5rem;
+      background: rgba(124,58,237,0.04);
+      border: 1px solid rgba(124,58,237,0.15);
+      border-radius: 12px;
+    }
+
+    .founders-quote blockquote {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .founders-quote blockquote span {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .founders-quote p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .founders-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
     .cta-banner {
-      background: linear-gradient(135deg, rgba(79,142,247,0.1), rgba(124,58,237,0.1));
+      background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(124,58,237,0.08));
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 4rem 2rem;
+      padding: 5rem 2rem;
       text-align: center;
-      margin: 0 auto;
-      max-width: 1100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,142,247,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,142,247,0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
 
     .cta-banner h2 {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
       letter-spacing: -1px;
       margin-bottom: 1rem;
+      position: relative;
     }
 
     .cta-banner p {
       color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .cta-banner .btn-primary {
+      position: relative;
     }
 
     /* ── FOOTER ── */
     footer {
       text-align: center;
-      padding: 2rem;
+      padding: 2.5rem;
       color: var(--muted);
-      font-size: 0.825rem;
+      font-size: 0.8rem;
       border-top: 1px solid var(--border);
-      margin-top: 3rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
     }
 
     /* ── DIVIDER ── */
     .divider {
       border: none;
-      border-top: 1px solid var(--border);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
       margin: 0;
     }
 
-    @media (max-width: 600px) {
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
       nav { padding: 1rem 1.25rem; }
-      .hero { padding: 5rem 1.25rem 3rem; }
-      section { padding: 3.5rem 1.25rem; }
+      .nav-links { display: none; }
+      .hero { padding: 6rem 1.25rem 4rem; }
+      .exhibit-frames { grid-template-columns: 1fr; }
+      .mock-ifg-dash .dash-kpis,
+      .mock-apex-dash .dash-kpis,
+      .mock-prestige-dash .dash-kpis,
+      .mock-oak-dash .dash-kpis,
+      .mock-volt-dash .dash-kpis { grid-template-columns: repeat(2, 1fr); }
+      .mock-ifg-dash .dash-grid,
+      .mock-apex-dash .dash-grid,
+      .mock-prestige-dash .dash-grid,
+      .mock-oak-dash .dash-grid,
+      .mock-volt-dash .dash-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .mock-ifg-site .mock-stats { grid-template-columns: 1fr; }
+      .mock-apex-site .mock-packages { grid-template-columns: 1fr; }
+      .mock-oak-site .mock-services { grid-template-columns: 1fr; }
+      .mock-volt-site .mock-tiers { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -401,142 +1212,860 @@
   <!-- NAV -->
   <nav>
     <div class="logo">Staxflow</div>
-    <a href="mailto:staxflowsystems@gmail.com" class="nav-cta">Get in Touch</a>
+    <div class="nav-links">
+      <a href="#gallery">Work</a>
+      <a href="#included">Services</a>
+      <a href="#process">Process</a>
+      <a href="#founders">Founders</a>
+      <a href="mailto:staxflowsystems@gmail.com" class="nav-cta">Book a Consultation</a>
+    </div>
   </nav>
 
   <!-- HERO -->
   <div class="hero">
-    <div class="badge">Local Business Automation</div>
-    <h1>We automate the work.<br /><span>You run the business.</span></h1>
-    <p>Staxflow builds custom systems for local businesses — member management, automated alerts, booking, and dashboards. Built for you, not for everyone.</p>
-    <div class="hero-cta">
-      <a href="mailto:staxflowsystems@gmail.com" class="btn-primary">Work With Us</a>
-      <a href="#services" class="btn-secondary">See What We Build</a>
+    <div class="hero-content">
+      <div class="badge">Digital Infrastructure</div>
+      <h1>One System.<br />Every Moving Piece.<br /><span class="gradient">Zero Chaos.</span></h1>
+      <p class="hero-sub">Custom-built systems for owners who value their time — and entrepreneurs ready to launch. We design, build, and deploy the digital backbone your business runs on.</p>
+      <div class="hero-cta">
+        <a href="#gallery" class="btn-primary">View Our Work</a>
+        <a href="mailto:staxflowsystems@gmail.com" class="btn-ghost">Book a Consultation</a>
+      </div>
     </div>
   </div>
 
   <hr class="divider" />
 
-  <!-- SERVICES -->
-  <section id="services">
-    <p class="section-label">What We Build</p>
-    <h2 class="section-title">Custom systems.<br />Real results.</h2>
-    <p class="section-sub">No generic software. Every system is built specifically for your business and the way you work.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">👥</div>
-        <h3>Member Management</h3>
-        <p>Track your members, memberships, payments, and check-ins in one place. Know exactly who's active and who's about to lapse.</p>
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-header">
+      <p class="section-label">The Gallery</p>
+      <h2>Built Different.<br />Every Time.</h2>
+      <p>Whether you're running a business or building one — this is what your system could look like.</p>
+    </div>
+
+    <!-- EXHIBIT 1: Iron Forge Fitness -->
+    <div class="exhibit">
+      <div class="exhibit-info">
+        <div class="exhibit-tag" style="background: rgba(57,255,20,0.1); color: #39FF14;">Gym & Fitness</div>
+        <h3>Iron Forge Fitness</h3>
+        <p>Membership management, class scheduling, and revenue tracking — all in one system.</p>
       </div>
-      <div class="service-card">
-        <div class="service-icon">📲</div>
-        <h3>Automated SMS Alerts</h3>
-        <p>Members get automatic reminders for expiring memberships, class times, and promos — without you lifting a finger.</p>
+      <div class="exhibit-frames">
+        <!-- Website Mockup -->
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">ironforge-fitness.com</div>
+            <div class="frame-label label-site">Customer Site</div>
+          </div>
+          <div class="browser-content mock-ifg-site">
+            <div class="mock-nav">
+              <div class="mock-logo">IRON FORGE</div>
+              <div class="mock-nav-links">
+                <span>Classes</span>
+                <span>Memberships</span>
+                <span>Trainers</span>
+              </div>
+              <div class="mock-btn">Join Now</div>
+            </div>
+            <div class="mock-hero-text">
+              <h4>Train Hard.<br /><em>Get Results.</em></h4>
+              <p>No contracts. No gimmicks. Just iron and commitment. Join the forge and transform your body.</p>
+            </div>
+            <div class="mock-hero-cta">
+              <div class="btn-mock-primary">Start Free Trial</div>
+              <div class="btn-mock-ghost">View Classes</div>
+            </div>
+            <div class="mock-stats">
+              <div class="mock-stat">
+                <div class="num">340+</div>
+                <div class="label">Active Members</div>
+              </div>
+              <div class="mock-stat">
+                <div class="num">24</div>
+                <div class="label">Weekly Classes</div>
+              </div>
+              <div class="mock-stat">
+                <div class="num">8</div>
+                <div class="label">Certified Trainers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Mockup -->
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">ironforge-fitness.com/dashboard</div>
+            <div class="frame-label label-dash">Owner Dashboard</div>
+          </div>
+          <div class="browser-content mock-ifg-dash">
+            <div class="dash-header">
+              <div class="dash-title">Iron Forge Fitness<small>Owner Dashboard</small></div>
+              <div class="dash-btn">+ Check In</div>
+            </div>
+            <div class="dash-kpis">
+              <div class="kpi">
+                <div class="kpi-label">Active Members</div>
+                <div class="kpi-val green">342</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Check-ins Today</div>
+                <div class="kpi-val">87</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Monthly Revenue</div>
+                <div class="kpi-val green">$18,420</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Expiring Soon</div>
+                <div class="kpi-val" style="color:#FF5F57;">14</div>
+              </div>
+            </div>
+            <!-- Membership breakdown bar -->
+            <div class="dash-card" style="margin-bottom:0.75rem;">
+              <div class="dash-card-title">Membership Breakdown</div>
+              <div style="display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;margin-bottom:0.4rem;">
+                <div style="flex:5;background:#39FF14;" title="Pro Monthly"></div>
+                <div style="flex:3;background:#4F8EF7;" title="Annual"></div>
+                <div style="flex:1.5;background:#FF8C00;" title="Day Pass"></div>
+                <div style="flex:0.5;background:#FF5F57;" title="Expired"></div>
+              </div>
+              <div style="display:flex;gap:1rem;font-size:0.45rem;color:var(--muted);">
+                <span><span style="color:#39FF14;">&#9679;</span> Pro Monthly (186)</span>
+                <span><span style="color:#4F8EF7;">&#9679;</span> Annual (112)</span>
+                <span><span style="color:#FF8C00;">&#9679;</span> Day Pass (30)</span>
+                <span><span style="color:#FF5F57;">&#9679;</span> Expired (14)</span>
+              </div>
+            </div>
+            <div class="dash-grid">
+              <div class="dash-card">
+                <div class="dash-card-title">Today's Classes</div>
+                <div class="schedule-item">
+                  <div><div class="schedule-name">HIIT Burn</div><div class="schedule-time">6:00 AM — Coach Mike — 18/20 spots</div></div>
+                  <div class="schedule-badge badge-active">LIVE</div>
+                </div>
+                <div class="schedule-item">
+                  <div><div class="schedule-name">Power Yoga</div><div class="schedule-time">8:30 AM — Sarah K. — 12/15 spots</div></div>
+                  <div class="schedule-badge badge-upcoming">8:30 AM</div>
+                </div>
+                <div class="schedule-item">
+                  <div><div class="schedule-name">Strength Lab</div><div class="schedule-time">12:00 PM — Coach D — 9/20 spots</div></div>
+                  <div class="schedule-badge badge-upcoming">12:00 PM</div>
+                </div>
+                <div class="schedule-item">
+                  <div><div class="schedule-name">Boxing Basics</div><div class="schedule-time">5:30 PM — Javier — 20/20 spots</div></div>
+                  <div class="schedule-badge" style="background:rgba(255,95,87,0.15);color:#FF5F57;">FULL</div>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-card-title">Recent Check-ins</div>
+                <div class="member-row">
+                  <div><div class="member-name">Marcus Johnson</div><div class="member-plan">Pro Monthly</div></div>
+                  <div class="member-status">6:02 AM</div>
+                </div>
+                <div class="member-row">
+                  <div><div class="member-name">Lisa Chen</div><div class="member-plan">Annual</div></div>
+                  <div class="member-status">6:14 AM</div>
+                </div>
+                <div class="member-row">
+                  <div><div class="member-name">David Park</div><div class="member-plan">Day Pass</div></div>
+                  <div style="font-size:0.45rem;padding:0.15rem 0.4rem;border-radius:3px;font-weight:700;background:rgba(255,140,0,0.15);color:#FF8C00;">Guest</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="service-card">
-        <div class="service-icon">📅</div>
-        <h3>Booking & Scheduling</h3>
-        <p>Let clients book sessions online. Automated confirmations and reminders reduce no-shows and save you time on the phone.</p>
+    </div>
+
+    <!-- EXHIBIT 2: Apex Auto Detailing -->
+    <div class="exhibit">
+      <div class="exhibit-info">
+        <div class="exhibit-tag" style="background: rgba(255,140,0,0.1); color: #FF8C00;">Auto Detailing</div>
+        <h3>Apex Auto Detailing</h3>
+        <p>Online booking, package selection, and team management — from appointment to final buff.</p>
       </div>
-      <div class="service-card">
-        <div class="service-icon">📊</div>
-        <h3>Business Dashboard</h3>
-        <p>See your revenue, active members, and weekly stats at a glance. Know what's working without digging through spreadsheets.</p>
+      <div class="exhibit-frames">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">apexautodetail.com</div>
+            <div class="frame-label label-site">Customer Site</div>
+          </div>
+          <div class="browser-content mock-apex-site">
+            <div class="mock-nav">
+              <div class="mock-logo">APEX AUTO</div>
+              <div class="mock-nav-links">
+                <span>Packages</span>
+                <span>Gallery</span>
+                <span>Reviews</span>
+              </div>
+              <div class="mock-btn">Book Now</div>
+            </div>
+            <div class="mock-hero-text">
+              <h4>Your Car.<br /><em>Our Obsession.</em></h4>
+              <p>Premium mobile detailing. We come to you. Book online in 30 seconds, pick your package, and we handle the rest.</p>
+            </div>
+            <div class="mock-packages">
+              <div class="pkg">
+                <h5>Essential Wash</h5>
+                <div class="pkg-price">$79</div>
+                <div class="pkg-desc">Exterior wash + interior vacuum</div>
+              </div>
+              <div class="pkg featured">
+                <h5>Full Detail</h5>
+                <div class="pkg-price">$189</div>
+                <div class="pkg-desc">Interior + exterior + clay bar</div>
+              </div>
+              <div class="pkg">
+                <h5>Ceramic Coat</h5>
+                <div class="pkg-price">$449</div>
+                <div class="pkg-desc">Full detail + ceramic protection</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">apexautodetail.com/dashboard</div>
+            <div class="frame-label label-dash">Owner Dashboard</div>
+          </div>
+          <div class="browser-content mock-apex-dash">
+            <div class="dash-header">
+              <div class="dash-title">Apex Auto Detailing<small>Owner Dashboard</small></div>
+              <div class="dash-btn">+ Booking</div>
+            </div>
+            <div class="dash-kpis">
+              <div class="kpi">
+                <div class="kpi-label">Today's Jobs</div>
+                <div class="kpi-val orange">6</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Completed</div>
+                <div class="kpi-val">3</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Weekly Revenue</div>
+                <div class="kpi-val orange">$4,280</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">5-Star Reviews</div>
+                <div class="kpi-val" style="color:#FEBC2E;">4.9</div>
+              </div>
+            </div>
+            <!-- Weekly revenue mini chart -->
+            <div class="dash-card" style="margin-bottom:0.75rem;">
+              <div class="dash-card-title" style="display:flex;justify-content:space-between;"><span>This Week's Revenue</span><span style="color:#FF8C00;font-weight:800;font-size:0.6rem;">$4,280</span></div>
+              <div style="display:flex;align-items:flex-end;gap:3px;height:40px;">
+                <div style="flex:1;background:rgba(255,140,0,0.25);height:45%;border-radius:2px 2px 0 0;"></div>
+                <div style="flex:1;background:rgba(255,140,0,0.35);height:65%;border-radius:2px 2px 0 0;"></div>
+                <div style="flex:1;background:rgba(255,140,0,0.25);height:40%;border-radius:2px 2px 0 0;"></div>
+                <div style="flex:1;background:rgba(255,140,0,0.5);height:80%;border-radius:2px 2px 0 0;"></div>
+                <div style="flex:1;background:#FF8C00;height:100%;border-radius:2px 2px 0 0;"></div>
+                <div style="flex:1;background:rgba(255,140,0,0.4);height:55%;border-radius:2px 2px 0 0;"></div>
+                <div style="flex:1;background:rgba(255,140,0,0.15);height:20%;border-radius:2px 2px 0 0;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.4rem;color:var(--muted);margin-top:0.2rem;">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+            </div>
+            <div class="dash-grid">
+              <div class="dash-card">
+                <div class="dash-card-title">Today's Queue</div>
+                <div class="booking-item">
+                  <div><div class="booking-name">BMW X5 — Full Detail</div><div class="booking-time">9:00 AM — Carlos M.</div></div>
+                  <div class="booking-badge badge-inprogress">In Progress</div>
+                </div>
+                <div class="booking-item">
+                  <div><div class="booking-name">Tesla Model 3 — Ceramic</div><div class="booking-time">11:30 AM — Tyler R.</div></div>
+                  <div class="booking-badge badge-confirmed">Confirmed</div>
+                </div>
+                <div class="booking-item">
+                  <div><div class="booking-name">Honda Accord — Essential</div><div class="booking-time">2:00 PM — Andre P.</div></div>
+                  <div class="booking-badge badge-confirmed">Up Next</div>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-card-title">Package Popularity</div>
+                <div style="margin-bottom:0.5rem;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.5rem;margin-bottom:0.2rem;"><span>Full Detail</span><span style="color:#FF8C00;">47%</span></div>
+                  <div style="height:4px;background:rgba(255,255,255,0.05);border-radius:2px;"><div style="height:100%;width:47%;background:#FF8C00;border-radius:2px;"></div></div>
+                </div>
+                <div style="margin-bottom:0.5rem;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.5rem;margin-bottom:0.2rem;"><span>Ceramic Coat</span><span style="color:#FF8C00;">31%</span></div>
+                  <div style="height:4px;background:rgba(255,255,255,0.05);border-radius:2px;"><div style="height:100%;width:31%;background:#FF8C00;border-radius:2px;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.5rem;margin-bottom:0.2rem;"><span>Essential Wash</span><span style="color:#FF8C00;">22%</span></div>
+                  <div style="height:4px;background:rgba(255,255,255,0.05);border-radius:2px;"><div style="height:100%;width:22%;background:#FF8C00;border-radius:2px;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="service-card">
-        <div class="service-icon">🤖</div>
-        <h3>AI Content & Promos</h3>
-        <p>Auto-generate social media captions, promo messages, and marketing copy in your brand voice — ready to post in seconds.</p>
+    </div>
+
+    <!-- EXHIBIT 3: Prestige Property Mgmt -->
+    <div class="exhibit">
+      <div class="exhibit-info">
+        <div class="exhibit-tag" style="background: rgba(0,206,209,0.1); color: #00CED1;">Property Management</div>
+        <h3>Prestige Property Management</h3>
+        <p>Tenant portals, maintenance tracking, and rent collection — every unit at a glance.</p>
       </div>
-      <div class="service-card">
-        <div class="service-icon">⚡</div>
-        <h3>Custom Automation</h3>
-        <p>Got a repetitive task eating your time? We'll automate it. From follow-up messages to weekly reports — we build what you need.</p>
+      <div class="exhibit-frames">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">prestigeproperties.com</div>
+            <div class="frame-label label-site">Customer Site</div>
+          </div>
+          <div class="browser-content mock-prestige-site">
+            <div class="mock-nav">
+              <div class="mock-logo">PRESTIGE</div>
+              <div class="mock-nav-links">
+                <span>Listings</span>
+                <span>Tenants</span>
+                <span>Maintenance</span>
+              </div>
+              <div class="mock-btn">Tenant Login</div>
+            </div>
+            <div class="mock-hero-text">
+              <h4>Property Done<br /><em>Right.</em></h4>
+              <p>Professional property management for residential and commercial spaces. Pay rent, submit requests, and view your lease — all online.</p>
+            </div>
+            <div class="mock-units">
+              <div class="unit-card">
+                <h5>Unit 4A — Elm Street</h5>
+                <div class="unit-info">2BR / 1BA — $1,450/mo</div>
+                <div class="unit-status occupied">Occupied</div>
+              </div>
+              <div class="unit-card">
+                <h5>Unit 7B — Oak Ave</h5>
+                <div class="unit-info">1BR / 1BA — $1,100/mo</div>
+                <div class="unit-status vacant">Vacant</div>
+              </div>
+              <div class="unit-card">
+                <h5>Unit 2C — Main St</h5>
+                <div class="unit-info">3BR / 2BA — $1,800/mo</div>
+                <div class="unit-status occupied">Occupied</div>
+              </div>
+              <div class="unit-card">
+                <h5>Unit 9D — Pine Rd</h5>
+                <div class="unit-info">Studio — $875/mo</div>
+                <div class="unit-status occupied">Occupied</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">prestigeproperties.com/dashboard</div>
+            <div class="frame-label label-dash">Owner Dashboard</div>
+          </div>
+          <div class="browser-content mock-prestige-dash">
+            <div class="dash-header">
+              <div class="dash-title">Prestige Properties<small>Owner Dashboard</small></div>
+              <div class="dash-btn">+ Unit</div>
+            </div>
+            <!-- Rent collection progress -->
+            <div class="dash-card" style="margin-bottom:0.75rem;">
+              <div class="dash-card-title" style="display:flex;justify-content:space-between;"><span>March Rent Collection</span><span style="color:#00CED1;font-weight:800;font-size:0.6rem;">$38,850 / $42,600</span></div>
+              <div style="height:6px;background:rgba(255,255,255,0.05);border-radius:3px;margin-bottom:0.3rem;">
+                <div style="height:100%;width:91%;background:linear-gradient(90deg,#00CED1,#4F8EF7);border-radius:3px;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.45rem;color:var(--muted);">
+                <span>31 of 34 tenants paid</span>
+                <span style="color:#FF5F57;">3 overdue</span>
+              </div>
+            </div>
+            <div class="dash-kpis">
+              <div class="kpi">
+                <div class="kpi-label">Total Units</div>
+                <div class="kpi-val teal">34</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Occupied</div>
+                <div class="kpi-val teal">31</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Vacant</div>
+                <div class="kpi-val" style="color:#FF5F57;">3</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Open Requests</div>
+                <div class="kpi-val" style="color:#FF8C00;">7</div>
+              </div>
+            </div>
+            <div class="dash-grid">
+              <div class="dash-card">
+                <div class="dash-card-title">Maintenance Queue</div>
+                <div class="maint-item">
+                  <div><div class="maint-name">Unit 4A — Leaking faucet</div><div class="maint-desc">Kitchen sink, submitted 2 days ago</div></div>
+                  <div class="maint-badge badge-urgent">Urgent</div>
+                </div>
+                <div class="maint-item">
+                  <div><div class="maint-name">Unit 9D — AC not cooling</div><div class="maint-desc">Window unit, submitted today</div></div>
+                  <div class="maint-badge badge-urgent">Urgent</div>
+                </div>
+                <div class="maint-item">
+                  <div><div class="maint-name">Unit 2C — Paint touch-up</div><div class="maint-desc">Living room wall, submitted 5 days ago</div></div>
+                  <div class="maint-badge badge-pending">Low</div>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-card-title">Vacancy Board</div>
+                <div class="rent-row">
+                  <span style="font-weight:600;">Unit 7B — Oak Ave</span><span style="font-size:0.45rem;padding:0.15rem 0.4rem;border-radius:3px;font-weight:700;background:rgba(255,95,87,0.15);color:#FF5F57;">30 days</span>
+                </div>
+                <div class="rent-row">
+                  <span style="font-weight:600;">Unit 12A — Main St</span><span style="font-size:0.45rem;padding:0.15rem 0.4rem;border-radius:3px;font-weight:700;background:rgba(255,140,0,0.15);color:#FF8C00;">12 days</span>
+                </div>
+                <div class="rent-row">
+                  <span style="font-weight:600;">Unit 3C — Elm St</span><span style="font-size:0.45rem;padding:0.15rem 0.4rem;border-radius:3px;font-weight:700;background:rgba(0,206,209,0.15);color:#00CED1;">Listed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXHIBIT 4: Iron Oak Landscaping -->
+    <div class="exhibit">
+      <div class="exhibit-info">
+        <div class="exhibit-tag" style="background: rgba(109,190,69,0.1); color: #6DBE45;">Landscaping</div>
+        <h3>Iron Oak Landscaping</h3>
+        <p>Crew management, job scheduling, and seasonal revenue tracking — roots to revenue.</p>
+      </div>
+      <div class="exhibit-frames">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">ironoaklandscaping.com</div>
+            <div class="frame-label label-site">Customer Site</div>
+          </div>
+          <div class="browser-content mock-oak-site">
+            <div class="mock-nav">
+              <div class="mock-logo">IRON OAK</div>
+              <div class="mock-nav-links">
+                <span>Services</span>
+                <span>Projects</span>
+                <span>Quote</span>
+              </div>
+              <div class="mock-btn">Get a Quote</div>
+            </div>
+            <div class="mock-hero-text">
+              <h4>Your Yard.<br /><em>Our Craft.</em></h4>
+              <p>Full-service landscaping for residential and commercial properties. Design, install, and maintain — we do it all.</p>
+            </div>
+            <div class="mock-services">
+              <div class="svc">
+                <h5>Lawn Care</h5>
+                <p>Weekly mowing, edging, and seasonal treatments</p>
+              </div>
+              <div class="svc">
+                <h5>Hardscaping</h5>
+                <p>Patios, retaining walls, and walkways</p>
+              </div>
+              <div class="svc">
+                <h5>Tree Service</h5>
+                <p>Trimming, removal, and stump grinding</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">ironoaklandscaping.com/dashboard</div>
+            <div class="frame-label label-dash">Owner Dashboard</div>
+          </div>
+          <div class="browser-content mock-oak-dash">
+            <div class="dash-header">
+              <div class="dash-title">Iron Oak Landscaping<small>Owner Dashboard</small></div>
+              <div class="dash-btn">+ Job</div>
+            </div>
+            <div class="dash-kpis">
+              <div class="kpi">
+                <div class="kpi-label">Active Jobs</div>
+                <div class="kpi-val earth">12</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Crews Out</div>
+                <div class="kpi-val">3</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Monthly Revenue</div>
+                <div class="kpi-val earth">$28,400</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Pending Quotes</div>
+                <div class="kpi-val" style="color:#FEBC2E;">5</div>
+              </div>
+            </div>
+            <!-- Seasonal revenue comparison -->
+            <div class="dash-card" style="margin-bottom:0.75rem;">
+              <div class="dash-card-title">Seasonal Revenue</div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.4rem;text-align:center;">
+                <div>
+                  <div style="height:40px;display:flex;align-items:flex-end;justify-content:center;"><div style="width:70%;background:rgba(109,190,69,0.2);height:30%;border-radius:2px 2px 0 0;"></div></div>
+                  <div style="font-size:0.4rem;color:var(--muted);margin-top:0.15rem;">Winter</div>
+                  <div style="font-size:0.5rem;font-weight:700;">$8.2K</div>
+                </div>
+                <div>
+                  <div style="height:40px;display:flex;align-items:flex-end;justify-content:center;"><div style="width:70%;background:rgba(109,190,69,0.5);height:75%;border-radius:2px 2px 0 0;"></div></div>
+                  <div style="font-size:0.4rem;color:var(--muted);margin-top:0.15rem;">Spring</div>
+                  <div style="font-size:0.5rem;font-weight:700;color:#6DBE45;">$24.1K</div>
+                </div>
+                <div>
+                  <div style="height:40px;display:flex;align-items:flex-end;justify-content:center;"><div style="width:70%;background:#6DBE45;height:100%;border-radius:2px 2px 0 0;"></div></div>
+                  <div style="font-size:0.4rem;color:var(--muted);margin-top:0.15rem;">Summer</div>
+                  <div style="font-size:0.5rem;font-weight:700;color:#6DBE45;">$32.8K</div>
+                </div>
+                <div>
+                  <div style="height:40px;display:flex;align-items:flex-end;justify-content:center;"><div style="width:70%;background:rgba(109,190,69,0.35);height:50%;border-radius:2px 2px 0 0;"></div></div>
+                  <div style="font-size:0.4rem;color:var(--muted);margin-top:0.15rem;">Fall</div>
+                  <div style="font-size:0.5rem;font-weight:700;">$16.5K</div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-grid">
+              <div class="dash-card">
+                <div class="dash-card-title">Today's Route</div>
+                <div class="job-item">
+                  <div><div class="job-name">Peterson Residence</div><div class="job-addr">412 Maple Dr — Full mow + edge</div></div>
+                  <div class="job-badge badge-active">In Progress</div>
+                </div>
+                <div class="job-item">
+                  <div><div class="job-name">Oakmont Office Park</div><div class="job-addr">800 Commerce Blvd — Hedge trim</div></div>
+                  <div class="job-badge badge-scheduled">11:00 AM</div>
+                </div>
+                <div class="job-item">
+                  <div><div class="job-name">Rivera Property</div><div class="job-addr">55 Birch Ln — Patio install (Day 2/3)</div></div>
+                  <div class="job-badge badge-scheduled">2:00 PM</div>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-card-title">Crew Tracker</div>
+                <div class="crew-row">
+                  <span>Crew A — Mike's Team (4)</span>
+                  <span class="crew-status">On Site</span>
+                </div>
+                <div class="crew-row">
+                  <span>Crew B — Jake's Team (3)</span>
+                  <span class="crew-status">On Site</span>
+                </div>
+                <div class="crew-row">
+                  <span>Crew C — Luis' Team (3)</span>
+                  <span style="font-size:0.45rem;padding:0.15rem 0.4rem;border-radius:3px;font-weight:700;background:rgba(79,142,247,0.15);color:#4F8EF7;">En Route</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXHIBIT 5: Volt Electric Co -->
+    <div class="exhibit">
+      <div class="exhibit-info">
+        <div class="exhibit-tag" style="background: rgba(0,191,255,0.1); color: #00BFFF;">Electrical Services</div>
+        <h3>Volt Electric Co.</h3>
+        <p>Job dispatch, technician routing, and parts inventory — wired for efficiency.</p>
+      </div>
+      <div class="exhibit-frames">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">voltelectric.co</div>
+            <div class="frame-label label-site">Customer Site</div>
+          </div>
+          <div class="browser-content mock-volt-site">
+            <div class="mock-nav">
+              <div class="mock-logo">VOLT ELECTRIC</div>
+              <div class="mock-nav-links">
+                <span>Services</span>
+                <span>Emergency</span>
+                <span>About</span>
+              </div>
+              <div class="mock-btn">Call Now</div>
+            </div>
+            <div class="mock-hero-text">
+              <h4>Power You<br /><em>Can Trust.</em></h4>
+              <p>Licensed electricians for residential and commercial jobs. Emergency service available 24/7. Book online or call — we respond fast.</p>
+            </div>
+            <div class="mock-tiers">
+              <div class="tier">
+                <h5>Diagnostic</h5>
+                <div class="tier-desc">Inspection + troubleshooting</div>
+                <div class="tier-btn">Book</div>
+              </div>
+              <div class="tier featured">
+                <h5>Standard Job</h5>
+                <div class="tier-desc">Outlets, panels, wiring</div>
+                <div class="tier-btn">Book</div>
+              </div>
+              <div class="tier">
+                <h5>Emergency</h5>
+                <div class="tier-desc">24/7 response, same day</div>
+                <div class="tier-btn">Call Now</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+            <div class="browser-url">voltelectric.co/dashboard</div>
+            <div class="frame-label label-dash">Owner Dashboard</div>
+          </div>
+          <div class="browser-content mock-volt-dash">
+            <div class="dash-header">
+              <div class="dash-title">Volt Electric Co.<small>Owner Dashboard</small></div>
+              <div class="dash-btn">+ Dispatch</div>
+            </div>
+            <div class="dash-kpis">
+              <div class="kpi">
+                <div class="kpi-label">Active Jobs</div>
+                <div class="kpi-val blue">8</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Techs in Field</div>
+                <div class="kpi-val">4</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Weekly Revenue</div>
+                <div class="kpi-val blue">$12,640</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Avg Response</div>
+                <div class="kpi-val" style="color:#39FF14;">22m</div>
+              </div>
+            </div>
+            <!-- Parts inventory alerts -->
+            <div class="dash-card" style="margin-bottom:0.75rem;">
+              <div class="dash-card-title" style="display:flex;justify-content:space-between;"><span>Parts Inventory</span><span style="color:#FF5F57;font-size:0.5rem;font-weight:700;">3 Low Stock</span></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.4rem;">
+                <div style="background:rgba(255,95,87,0.08);border:1px solid rgba(255,95,87,0.2);border-radius:4px;padding:0.35rem;text-align:center;">
+                  <div style="font-size:0.5rem;font-weight:700;">20A Breakers</div>
+                  <div style="font-size:0.8rem;font-weight:800;color:#FF5F57;">4</div>
+                  <div style="font-size:0.4rem;color:var(--muted);">Min: 10</div>
+                </div>
+                <div style="background:rgba(255,140,0,0.08);border:1px solid rgba(255,140,0,0.2);border-radius:4px;padding:0.35rem;text-align:center;">
+                  <div style="font-size:0.5rem;font-weight:700;">14/2 Wire</div>
+                  <div style="font-size:0.8rem;font-weight:800;color:#FF8C00;">120ft</div>
+                  <div style="font-size:0.4rem;color:var(--muted);">Min: 250ft</div>
+                </div>
+                <div style="background:rgba(255,95,87,0.08);border:1px solid rgba(255,95,87,0.2);border-radius:4px;padding:0.35rem;text-align:center;">
+                  <div style="font-size:0.5rem;font-weight:700;">GFCI Outlets</div>
+                  <div style="font-size:0.8rem;font-weight:800;color:#FF5F57;">2</div>
+                  <div style="font-size:0.4rem;color:var(--muted);">Min: 8</div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-grid">
+              <div class="dash-card">
+                <div class="dash-card-title">Live Dispatch</div>
+                <div class="dispatch-item">
+                  <div><div class="dispatch-name">Panel Upgrade — Residential</div><div class="dispatch-addr">1820 Cedar St — Ray M.</div></div>
+                  <div class="dispatch-badge badge-onsite">On Site</div>
+                </div>
+                <div class="dispatch-item">
+                  <div><div class="dispatch-name">Outlet Install — Commercial</div><div class="dispatch-addr">400 Market Ave — Dan K.</div></div>
+                  <div class="dispatch-badge badge-enroute">En Route</div>
+                </div>
+                <div class="dispatch-item">
+                  <div>
+                    <div class="dispatch-name" style="color:#FF5F57;">Emergency — No Power</div>
+                    <div class="dispatch-addr">92 Birch Ln — Sam T.</div>
+                  </div>
+                  <div class="dispatch-badge badge-onsite">On Site</div>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-card-title">Job Types This Week</div>
+                <div style="margin-bottom:0.4rem;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.5rem;margin-bottom:0.2rem;"><span>Residential</span><span style="color:#00BFFF;">62%</span></div>
+                  <div style="height:4px;background:rgba(255,255,255,0.05);border-radius:2px;"><div style="height:100%;width:62%;background:#00BFFF;border-radius:2px;"></div></div>
+                </div>
+                <div style="margin-bottom:0.4rem;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.5rem;margin-bottom:0.2rem;"><span>Commercial</span><span style="color:#00BFFF;">25%</span></div>
+                  <div style="height:4px;background:rgba(255,255,255,0.05);border-radius:2px;"><div style="height:100%;width:25%;background:#00BFFF;border-radius:2px;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.5rem;margin-bottom:0.2rem;"><span style="color:#FF5F57;">Emergency</span><span style="color:#FF5F57;">13%</span></div>
+                  <div style="height:4px;background:rgba(255,255,255,0.05);border-radius:2px;"><div style="height:100%;width:13%;background:#FF5F57;border-radius:2px;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <hr class="divider" />
 
-  <!-- HOW IT WORKS -->
-  <section id="how">
-    <p class="section-label">The Process</p>
-    <h2 class="section-title">Simple from start<br />to finish.</h2>
-    <p class="section-sub">We keep it straightforward. No jargon, no long timelines. Just a system that works.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">1</div>
+  <!-- WHAT'S INCLUDED -->
+  <section class="included" id="included">
+    <div class="included-header">
+      <p class="section-label">What You Get</p>
+      <h2>Everything Your<br />Business Needs.</h2>
+      <p>Every build comes with the full stack. No add-ons. No hidden fees.</p>
+    </div>
+    <div class="included-grid">
+      <div class="included-card">
+        <div class="included-icon">&#9670;</div>
+        <h3>Custom Website</h3>
+        <p>A conversion-focused site designed for your brand. Mobile-ready, fast, and built to turn visitors into customers.</p>
+      </div>
+      <div class="included-card">
+        <div class="included-icon">&#9632;</div>
+        <h3>Owner Dashboard</h3>
+        <p>See your entire business at a glance. Orders, revenue, team, schedule — everything in one place, updated in real time.</p>
+      </div>
+      <div class="included-card">
+        <div class="included-icon">&#9654;</div>
+        <h3>Automation Engine</h3>
+        <p>Automated alerts, reminders, follow-ups, and reports. Your system works while you sleep.</p>
+      </div>
+      <div class="included-card">
+        <div class="included-icon">&#11044;</div>
+        <h3>Integrations</h3>
+        <p>Stripe payments, Google Maps, SMS notifications, email campaigns — plugged in and ready from day one.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="process-header">
+      <p class="section-label">The Process</p>
+      <h2>Simple From Start<br />to Finish.</h2>
+      <p>No jargon. No long timelines. Just a system that works.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
         <h3>We Talk</h3>
-        <p>Tell us how your business runs and what's taking up too much of your time. We'll identify exactly what to automate.</p>
+        <p>Tell us how your business runs and what's eating your time. We'll map out exactly what to automate.</p>
       </div>
-      <div class="step">
-        <div class="step-number">2</div>
+      <div class="process-step">
+        <div class="step-num">2</div>
         <h3>We Build</h3>
-        <p>We build a custom system tailored to your business. You see progress every step of the way — no surprises.</p>
+        <p>We design and build your system from scratch. You see progress at every step — no surprises.</p>
       </div>
-      <div class="step">
-        <div class="step-number">3</div>
+      <div class="process-step">
+        <div class="step-num">3</div>
         <h3>We Launch</h3>
-        <p>We set it up, walk you through it, and make sure everything runs smoothly before we hand it over.</p>
+        <p>We deploy everything, walk you through it, and make sure it runs perfectly before handoff.</p>
       </div>
-      <div class="step">
-        <div class="step-number">4</div>
+      <div class="process-step">
+        <div class="step-num">4</div>
         <h3>We Support</h3>
-        <p>We stay on monthly to keep everything running, make updates, and add features as your business grows.</p>
+        <p>We stay on to keep everything running, push updates, and add features as your business grows.</p>
       </div>
     </div>
   </section>
 
   <hr class="divider" />
 
-  <!-- PRICING -->
-  <section id="pricing">
-    <p class="section-label">Pricing</p>
-    <h2 class="section-title">Priced around what it<br />saves you.</h2>
-    <p class="section-sub">We look at what you currently spend on tools, subscriptions, and labor. Then we build something that replaces all of it. You own it outright. No subscriptions, no monthly fees.</p>
-    <div class="pricing-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 720px; margin: 0 auto;">
-      <div class="pricing-card featured">
-        <h3>Custom Build</h3>
-        <div class="price">Let's <span>talk</span></div>
-        <div class="price-note">Scoped to your business. One-time investment.</div>
-        <ul class="features-list">
-          <li>Built around your exact workflow</li>
-          <li>Dashboard, automations & AI tools</li>
-          <li>You own it — no lock-in</li>
-          <li>Deployed and ready to use</li>
-        </ul>
-        <a href="mailto:staxflowsystems@gmail.com" class="btn-filled">Let's Talk</a>
+  <!-- FOUNDERS -->
+  <section class="founders" id="founders">
+    <div class="founders-header">
+      <p class="section-label">For Aspiring Entrepreneurs</p>
+      <h2>Starting From Scratch?<br />Even Better.</h2>
+      <p>You don't need to figure out the tech. You need to focus on your craft. We build everything else — so you launch like you've been running it for years.</p>
+    </div>
+    <div class="founders-grid">
+      <div class="founder-card">
+        <div class="card-num">01</div>
+        <h3>You Have the Skill</h3>
+        <p>You know how to detail cars, train clients, manage properties, or run a crew. That's the hard part. The website, the dashboard, the booking system — that's our job.</p>
       </div>
-      <div class="pricing-card">
-        <h3>Annual Hosting</h3>
-        <div class="price">$299 <span>/ year</span></div>
-        <div class="price-note">We keep it live on our servers. Renewed once a year.</div>
-        <ul class="features-list">
-          <li>24/7 uptime on our infrastructure</li>
-          <li>Backups & server maintenance</li>
-          <li>Same as renewing a domain</li>
-          <li>Cancel anytime — you keep your system</li>
-        </ul>
-        <a href="mailto:staxflowsystems@gmail.com" class="btn-outline">Get Started</a>
+      <div class="founder-card">
+        <div class="card-num">02</div>
+        <h3>Launch With Real Infrastructure</h3>
+        <p>Most startups launch with a free website and a spreadsheet. You'll launch with a professional site, an owner dashboard, automated booking, and payment processing built in.</p>
       </div>
+      <div class="founder-card">
+        <div class="card-num">03</div>
+        <h3>Look Established From Day One</h3>
+        <p>Your customers won't know you just started. They'll see a polished brand, seamless checkout, instant confirmations, and a business that runs like a machine.</p>
+      </div>
+      <div class="founder-card">
+        <div class="card-num">04</div>
+        <h3>Scale Without Rebuilding</h3>
+        <p>We build systems that grow with you. Start with 5 clients — scale to 500. Your system handles the volume so you can focus on the work that pays.</p>
+      </div>
+    </div>
+    <div class="founders-quote">
+      <blockquote>"You bring the vision.<br /><span>We build the machine."</span></blockquote>
+      <p>Every system in our gallery started as an idea. We turned it into infrastructure.</p>
     </div>
   </section>
 
   <hr class="divider" />
 
   <!-- CTA -->
-  <section>
+  <section class="cta-section">
     <div class="cta-banner">
-      <h2>Ready to stop doing<br />the work twice?</h2>
-      <p>Let's talk about your business and what we can automate for you.</p>
-      <a href="mailto:staxflowsystems@gmail.com" class="btn-primary" style="display:inline-block;">Send Us a Message</a>
+      <h2>Custom-built systems for<br />owners who value their time.</h2>
+      <p>Whether you're running a business or ready to start one — let's talk about what we can build for you.</p>
+      <a href="mailto:staxflowsystems@gmail.com" class="btn-primary" style="display:inline-block;">Book a Consultation</a>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <p>© 2026 Staxflow. All rights reserved. · <a href="mailto:staxflowsystems@gmail.com" style="color: var(--accent); text-decoration: none;">staxflowsystems@gmail.com</a></p>
+    <p>&copy; 2026 Staxflow Systems. All rights reserved. &middot; <a href="mailto:staxflowsystems@gmail.com">staxflowsystems@gmail.com</a></p>
   </footer>
+
+  <!-- SCROLL ANIMATIONS -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.exhibit, .included-card, .process-step, .founder-card').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
 
 </body>
 </html>
